@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /*TASK 1*/
+        body {
+            margin: 30px 0 0 20px;
+        }
+
+        #a {
+            
+            height: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 4px blue;
+
+        }
+
+        #b {
+           
+            height: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 4px blue;
+
+        }
+
+        button {
+            background: rgb(0, 21, 255);
+            color: white;
+        }
+
+        .task1 {
+            display: block;
+            margin-bottom: 50px;
+        }
+
+        /*TASK 2*/
+    </style>
+</head>
+
+<body style="background: rgb(243, 238, 238);">
+    <!--TASK 1-->
+    <h2 style="color: orange;">Adlari deyisdiren funksiya</h2>
+    <div class="task1">
+        <input id="a" type="text" placeholder=" text dail et" />
+        <button onclick="change()">⇆</button>
+        <input id="b" type="text" placeholder=" text dail et"/>
+    </div>
+
+    <!--TASK 2-->
+    <div style="margin: 10px 0 50px 0;">
+        <h2 style="color: blue;">Hasil , Ededi orta , Cem Hesablayan funksiya</h2>
+        <input id="num1" type="number"  placeholder="ededi daxil et"  style="height: 25px;"/>
+        <input id="num2" type="number"  placeholder="ededi daxil et"  style="height: 25px;"/>
+        <input id="num3" type="number"  placeholder="ededi daxil et"  style="height: 25px;" />
+        <button onclick="hesabla()"  style="height: 28px;">Hesabla</button>
+
+        <p id="result1"></p>
+        <p id="result2"></p>
+        <p id="result3"></p>
+    </div>
+
+    <!--TASK 3 (Ucbucaq perimetri ve sahesi)-->
+    <h2 style="color: purple;">Duzbucaqlinin Sahe ve Perimetrin hesablayan funksiya</h2>
+    <input id="deyer1" type="number"  placeholder="ededi daxil et"  style="height: 25px;"/>
+    <input id="deyer2" type="number"  placeholder="ededi daxil et"  style="height: 25px;" />
+    <button onclick="duzbucaq()"  style="height: 28px;">Hesabla</button>
+    <p id="duzbucaqneticeleri"></p>
+
+    <!--TASK 4 Calculator-->
+    <div style="margin: 50px 0 50px 0;">
+        <h2 style="color: turquoise;">Kalkulyator funksiyasi</h2>
+        <input id="calc1" type="number" placeholder="ededi daxil et"  style="height: 25px;"/>
+        <select id="option"  style="height: 28px;">
+            <option>+</option>
+            <option>-</option>
+            <option>*</option>
+            <option>/</option>
+        </select>
+        <input id="calc2" type="number"  placeholder="ededi daxil et"  style="height: 25px;"/>
+        <button onclick="calchesabla()"  style="height: 28px;">=</button>
+        <span id="calcnetice"></span>
+  </div>
+
+    <!--TASK 5 Profil-->
+    <div>
+        <input id="ad" type="text" placeholder="ad" style="height: 25px;"/>
+        <input id="soyad" type="text" placeholder="soyad" style="height: 25px;" />
+        <input id="ixtisas" type="text" placeholder="ixtisas" style="height: 25px;"/>
+        <input id="qrup" type="number" placeholder="qrup" style="height: 25px;"/>
+        <button style="background: rgb(19, 104, 19); height: 30px;" onclick="elaveet()" >Profilə əlavə et</button>
+        <div style="background: rgb(198, 191, 191); width: 200px;  " >
+            
+            <p style="text-align: center;" id="net1"></p>
+            <p  style="text-align: center;"   id="net2"></p>
+            <p  style="text-align: center;"   id="net3"></p>
+            <p  style="text-align: center;"   id="net4"></p>
+        </div>
+    </div>
+
+    <script>
+        //TASK 1
+        let a = document.getElementById('a')
+        let b = document.getElementById('b')
+        let c = ""
+
+        function change() {
+            c = b.value
+            b.value = a.value
+            a.value = c
+        }
+
+        //TASK 2
+        let num1 = document.getElementById('num1')
+        let num2 = document.getElementById('num2')
+        let num3 = document.getElementById('num3')
+        let result = document.getElementById('result')
+
+        function hesabla() {
+            let sum = +num1.value + +num2.value + +num3.value
+            let average = (+num1.value + +num2.value + +num3.value) / 3
+            let product = num1.value * num2.value * num3.value
+            result1.innerHTML = `SUM : ${sum}`
+            result2.innerHTML = `AVERAGE : ${average}`
+            result3.innerHTML = `PRODUCT : ${product}`
+
+        }
+        //TASK 3 (Ucbucaq)
+        let deyer1 = document.getElementById('deyer1')
+        let deyer2 = document.getElementById('deyer2')
+        let duzbucaqneticeleri = document.getElementById('duzbucaqneticeleri')
+        function duzbucaq() {
+            let perimetr = 2 * (+deyer1.value + +deyer2.value)
+            let sahe = deyer1.value * deyer2.value
+            duzbucaqneticeleri.innerHTML = `Sahe : ${sahe} , Perimetr : ${perimetr}`
+        }
+
+        //TASK 4 Calculator
+        let calc1 = document.getElementById('calc1')
+        let option = document.getElementById('option')
+        let calc2 = document.getElementById('calc2')
+        let calcnetice = document.getElementById('calcnetice')
+        function calchesabla() {
+         calcnetice.innerHTML = eval(calc1.value+option.value+calc2.value)
+        }
+
+        
+        //TASK 5
+        let ad = document.getElementById('ad')
+        let soyad = document.getElementById('soyad')
+        let ixtisas = document.getElementById('ixtisas')
+        let qrup = document.getElementById('qrup')
+        let profilnetice = document.getElementById('profilnetice')
+        function elaveet() {
+            net1.innerHTML = ad.value
+             net2.innerHTML = soyad.value
+              net3.innerHTML = ixtisas.value
+              net4.innerHTML = qrup.value
+        }
+    </script>
+</body>
+
+</html>
